@@ -31,24 +31,14 @@ img { display: block; max-width: 100%; }
 .header__row { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { display: block; }
 .logo img { height: 24px; width: auto; }
-@media (max-width: 420px) { .logo img { height: 16px; } }
-.nav {
-  position: relative; display: flex; gap: 4px; padding: 4px;
-  background: var(--bg-page); border: 1px solid var(--border);
-  border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.05);
-}
-.nav__item {
-  position: relative; z-index: 1; padding: 8px 16px; border-radius: 999px;
-  font-size: 14px; line-height: 1.45; color: var(--text-secondary);
-  transition: color .3s var(--ease-out);
-}
-.nav__item:hover { color: var(--text-primary); }
-.nav__item.is-active, .nav__item.is-active:hover { color: var(--accent); font-weight: 500; }
-.nav__indicator {
-  position: absolute; top: 4px; left: 0; height: calc(100% - 8px); width: 0;
-  background: var(--accent-subtle); border-radius: 999px;
-  transition: transform .5s var(--ease-out), width .5s var(--ease-out);
-}
+@media (max-width: 420px) { .logo img { height: 14px; } }
+/* menu: Helvetica Neue, underline on hover and on the current page */
+.nav { display: flex; align-items: baseline; gap: 28px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 16px; letter-spacing: -0.005em; }
+.nav__item { position: relative; padding: 4px 0; color: var(--text-primary); white-space: nowrap; }
+.nav__item::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease-out); }
+.nav__item:hover::after, .nav__item.is-active::after { transform: scaleX(1); }
+.nav__soon { padding: 4px 0; color: #a3a8ae; white-space: nowrap; cursor: default; }
+@media (max-width: 600px) { .nav { gap: 14px; font-size: 13px; } .nav__soon { display: none; } }
 
 /* grid of works: columns like on Daniel Triendl's site, no captions */
 main { padding: 8px 0 80px; }
@@ -76,7 +66,6 @@ main { padding: 8px 0 80px; }
 .footer a:hover { color: var(--text-primary); }
 
 @media (max-width: 760px) { :root { --gap: 12px; } }
-@media (max-width: 420px) { .nav__item { padding: 8px 12px; } .logo { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
   .work { opacity: 1; transform: none; }

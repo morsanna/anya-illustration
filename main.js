@@ -4,13 +4,6 @@
   const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  // lavender capsule under the active menu item
-  const nav = document.querySelector('.nav');
-  const ind = nav.querySelector('.nav__indicator');
-  const place = el => { ind.style.width = el.offsetWidth + 'px'; ind.style.transform = `translateX(${el.offsetLeft}px)`; };
-  const active = nav.querySelector('.is-active');
-  if (active) { place(active); addEventListener('resize', () => place(active)); document.fonts?.ready.then(() => place(active)); }
-
   // works go left to right, each into the shortest column (4 / 3 / 2 columns by screen width)
   const box = document.querySelector('.works');
   const works = box ? [...box.querySelectorAll('.work')] : [];

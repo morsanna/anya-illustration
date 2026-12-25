@@ -8,7 +8,7 @@
   const box = document.querySelector('.works');
   const works = box ? [...box.querySelectorAll('.work')] : [];
   if (box) {
-    const count = () => innerWidth > 1100 ? 4 : innerWidth > 760 ? 3 : 2;
+    const count = () => innerWidth > 1700 ? 5 : innerWidth > 1100 ? 4 : innerWidth > 760 ? 3 : 2;
     let current = 0;
     const layout = () => {
       const n = count(); if (n === current) return; current = n;

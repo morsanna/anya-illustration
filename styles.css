@@ -21,13 +21,8 @@ a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 .container { width: calc(100% - 2 * var(--gap)); margin-inline: auto; }
 
-/* header: the same capsule menu as on helloanya.com */
-.header { position: sticky; top: 0; z-index: 50; transition: background-color .4s var(--ease-out), box-shadow .4s; }
-.header.is-scrolled {
-  background: rgba(252, 252, 252, 0.72);
-  backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
-  box-shadow: 0 1px 0 var(--border);
-}
+/* header stays at the top of the page and scrolls away with it; works never slide under it */
+.header { position: relative; z-index: 50; }
 .header__row { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { display: block; }
 .logo img { height: 24px; width: auto; }

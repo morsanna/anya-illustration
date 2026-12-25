@@ -47,7 +47,7 @@ main { padding: 8px 0 80px; }
   transition: opacity .6s var(--ease-out), transform .6s var(--ease-out);
 }
 /* thin edge so works on white paper don't melt into the page */
-.work::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(20,23,26,.07); pointer-events: none; }
+.work::after { content: none; }
 .work.is-in { opacity: 1; transform: none; }
 .work img { width: 100%; height: auto; transition: transform .6s var(--ease-out); }
 .work:hover img { transform: scale(1.02); }

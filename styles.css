@@ -23,10 +23,9 @@ img { display: block; max-width: 100%; }
 
 /* header stays at the top of the page and scrolls away with it; works never slide under it */
 .header { position: relative; z-index: 50; }
-.header__row { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.header__row { min-height: 72px; padding: 20px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 @font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/SpaceGrotesk-Bold.woff2) format("woff2"); }
-.logo { display: block; font-family: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; color: #FF8CF7; white-space: nowrap; }
-@media (max-width: 420px) { .logo { font-size: 16px; } }
+.logo { display: block; font-family: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; font-size: clamp(18px, 2.6vw, 40px); line-height: 1.1; letter-spacing: 0.01em; color: #FF8CF7; white-space: nowrap; }
 /* menu: Helvetica Neue, underline on hover and on the current page */
 .nav { display: flex; align-items: baseline; gap: 28px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 16px; letter-spacing: -0.005em; }
 .nav__item { position: relative; padding: 4px 0; color: var(--text-primary); white-space: nowrap; }
